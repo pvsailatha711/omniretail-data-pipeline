@@ -1,0 +1,16 @@
+rule_id,dataset,record_key,severity,issue_description,suggested_action
+DQ001,dim_customer,C006,High,Duplicate customer_id — row discarded (email: mason.d@example.com),Discard duplicate; retain first occurrence
+DQ002,dim_customer,C004,Medium,Missing email address,Obtain email from customer; leave NULL until resolved
+DQ004,fact_order,O1018,High,Duplicate order_id — row discarded,Discard duplicate order; retain first occurrence
+DQ005,fact_order,O1019,High,customer_id 'C999' not found in dim_customer,Flag order; investigate missing customer in source system
+DQ006,fact_order,O1015,High,product_id 'P011' is inactive (active_flag = N),Flag order; verify product reference with source system
+DQ006,fact_order,O1020,High,product_id 'P999' not found in dim_product,Flag order; verify product reference with source system
+DQ007,fact_order,O1030,High,Completed order has suspicious quantity: -1,Flag order for manual review; verify quantity with operations team
+DQ008,fact_order,O1021,High,order_total 50.00 != qty(4) × unit_price(11.00) = 44.00,Flag order; reconcile gross_order_amount with quantity × unit_price
+DQ009,fact_payment,PMT029,High,order_id 'O9999' not found in fact_order,Flag payment as orphan; investigate missing order reference
+DQ010,fact_order,O1024,High,Completed order has no corresponding payment record,Flag for reconciliation; investigate payment / order amount discrepancy
+DQ010,fact_payment,PMT021,High,Amount mismatch on O1021: payment 44.00 vs order_total 50.00,Flag for reconciliation; investigate payment / order amount discrepancy
+DQ011,fact_customer_issue,T010,Medium,Unparseable created_ts: 'bad_timestamp',Flag ticket; obtain valid timestamp from source system
+DQ012,fact_customer_issue,T005,Medium,customer_id 'C999' not found in dim_customer,Flag ticket; investigate missing customer reference
+DQ013,dim_customer,C001,Medium,Suspected duplicate — same name (Ava Patel) and phone (312-555-0101) as another customer_id,Retain both records; manual review recommended before merging
+DQ013,dim_customer,C019,Medium,Suspected duplicate — same name (Ava Patel) and phone (312-555-0101) as another customer_id,Retain both records; manual review recommended before merging
