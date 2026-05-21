@@ -1,4 +1,4 @@
-# OmniRetail — Local Data Pipeline
+# OmniRetail - Local Data Pipeline
 
 A fully local, reproducible data management solution for OmniRetail's
 **Customer-360 and Order Reconciliation** initiative.
